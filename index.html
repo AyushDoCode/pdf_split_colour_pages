@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f4f7f5" />
+    <meta
+      name="description"
+      content="Separate color and black-and-white pages from a PDF before printing."
+    />
+    <title>PageSplit — sort pages for printing</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="#top" aria-label="PageSplit home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 36 36" fill="none">
+              <path d="M9 4.75h12.2L28 11.5v19.75H9V4.75Z" fill="currentColor" opacity=".18" />
+              <path d="M13 2.75h12.2L32 9.5v19.75H13V2.75Z" fill="#0D765B" />
+              <path d="M25 2.75V9.5h7" stroke="white" stroke-width="1.5" stroke-linejoin="round" />
+              <path d="M17 16h11M17 20h11M17 24h7" stroke="white" stroke-width="1.7" stroke-linecap="round" />
+            </svg>
+          </span>
+          <span class="brand-name">PageSplit</span>
+        </a>
+        <div class="privacy-note">
+          <span class="privacy-dot" aria-hidden="true"></span>
+          Your PDF stays on this device
+        </div>
+      </header>
+
+      <main id="top" class="main-content">
+        <section class="intro" aria-labelledby="page-title">
+          <div class="intro-copy">
+            <p class="eyebrow"><span class="eyebrow-line"></span>Print prep, made simple</p>
+            <h1 id="page-title">Split by color.<br /><span>Print with confidence.</span></h1>
+            <p class="intro-description">
+              Pull color pages away from black-and-white ones, so you can print each stack the way it costs less.
+            </p>
+          </div>
+          <div class="paper-route" aria-hidden="true">
+            <div class="route-page route-page-back"></div>
+            <div class="route-page route-page-front">
+              <span></span><span></span><span></span><span></span>
+              <i class="route-color-mark"></i>
+            </div>
+            <div class="route-fork"></div>
+            <div class="route-tag route-tag-mono"><i></i><span></span></div>
+            <div class="route-tag route-tag-color"><i></i><span></span></div>
+          </div>
+        </section>
+
+        <section class="workspace" aria-label="Split a PDF">
+          <div class="upload-panel panel">
+            <div class="panel-heading">
+              <div>
+                <h2>Add your PDF</h2>
+                <p>We’ll sort its pages into two print-ready files.</p>
+              </div>
+              <span class="step-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M5 14.5v4A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5v-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </span>
+            </div>
+
+            <input id="file-input" class="visually-hidden" type="file" accept="application/pdf,.pdf" />
+            <div id="drop-zone" class="drop-zone">
+              <div class="upload-glyph" aria-hidden="true">
+                <svg viewBox="0 0 32 32" fill="none"><path d="M16 21V7m0 0-5 5m5-5 5 5M6 19v5a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </div>
+              <h3>Drop your PDF here</h3>
+              <p>or <button id="browse-button" class="text-button" type="button">browse files</button></p>
+              <span class="file-hint">PDF files only</span>
+            </div>
+
+            <div id="selected-file" class="selected-file" hidden>
+              <span class="pdf-badge" aria-hidden="true">PDF</span>
+              <span class="selected-file-text"><strong id="file-name"></strong><small id="file-size"></small></span>
+              <button id="remove-file" class="icon-button" type="button" aria-label="Remove selected PDF">
+                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" /></svg>
+              </button>
+            </div>
+
+            <div class="options-row">
+              <label for="sensitivity">Color detection</label>
+              <select id="sensitivity" aria-describedby="sensitivity-help">
+                <option value="standard">Standard</option>
+                <option value="sensitive">Sensitive</option>
+              </select>
+            </div>
+            <p id="sensitivity-help" class="option-help">Choose Sensitive for faint colors or small colored details.</p>
+
+            <p id="error-message" class="error-message" role="alert" hidden></p>
+            <button id="split-button" class="primary-button" type="button" disabled>
+              <span>Split this PDF</span>
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m0 0-4.5-4.5M16 10l-4.5 4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </button>
+            <p class="local-note"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.75 13 3.5v3.75c0 3.3-2.1 5.65-5 7-2.9-1.35-5-3.7-5-7V3.5l5-1.75Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path d="m5.8 7.9 1.45 1.45L10.4 6.2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Files are processed locally in your browser.</p>
+          </div>
+
+          <div class="results-panel panel" aria-live="polite" aria-atomic="false">
+            <div class="panel-heading results-heading">
+              <div>
+                <h2>Your print files</h2>
+                <p id="results-subtitle">Two tidy stacks, ready when you are.</p>
+              </div>
+              <span id="status-pill" class="status-pill">Waiting</span>
+            </div>
+
+            <div id="empty-state" class="empty-state">
+              <div class="empty-illustration" aria-hidden="true">
+                <div class="mini-sheet sheet-one"><span></span><span></span><span></span></div>
+                <div class="mini-sheet sheet-two"><span></span><span></span><span></span></div>
+                <div class="mini-spark">✳</div>
+              </div>
+              <h3>Nothing to print yet</h3>
+              <p>Choose a PDF and your page counts and downloads will appear here.</p>
+            </div>
+
+            <div id="progress-area" class="progress-area" hidden>
+              <div class="progress-copy"><strong id="progress-label">Reading your PDF…</strong><span id="progress-value">0%</span></div>
+              <div class="progress-track" role="progressbar" aria-label="PDF split progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progress-fill"></span></div>
+              <p id="progress-detail" class="progress-detail">Checking each page for color.</p>
+            </div>
+
+            <div id="results-content" class="results-content" hidden>
+              <div class="result-summary"><span class="summary-check" aria-hidden="true">✓</span><span id="summary-text"></span></div>
+              <article class="result-card color-result">
+                <div class="result-color-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+                <div class="result-info"><div class="result-title-row"><h3>Color pages</h3><span id="color-count" class="page-count"></span></div><p id="color-pages" class="page-list"></p><p id="color-empty" class="empty-result" hidden>No color pages found in this PDF.</p></div>
+                <button id="download-color" class="download-button" type="button"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3.5v8m0 0 3-3m-3 3-3-3M4 13v2.5A1.5 1.5 0 0 0 5.5 17h9a1.5 1.5 0 0 0 1.5-1.5V13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg><span>Download</span></button>
+              </article>
+              <article class="result-card mono-result">
+                <div class="result-color-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+                <div class="result-info"><div class="result-title-row"><h3>Black &amp; white pages</h3><span id="mono-count" class="page-count"></span></div><p id="mono-pages" class="page-list"></p><p id="mono-empty" class="empty-result" hidden>No black-and-white pages found in this PDF.</p></div>
+                <button id="download-mono" class="download-button" type="button"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3.5v8m0 0 3-3m-3 3-3-3M4 13v2.5A1.5 1.5 0 0 0 5.5 17h9a1.5 1.5 0 0 0 1.5-1.5V13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg><span>Download</span></button>
+              </article>
+              <p class="result-footnote">Original page order and quality are preserved.</p>
+            </div>
+          </div>
+        </section>
+
+        <footer class="page-footer">
+          <span>PageSplit</span>
+          <span>Separate the pages. Keep the print bill down.</span>
+        </footer>
+      </main>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js" defer></script>
+    <script src="app.js" defer></script>
+  </body>
+</html>

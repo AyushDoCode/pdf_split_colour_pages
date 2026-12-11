@@ -1,0 +1,9 @@
+{
+  "name": "pagesplit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Separate color and black-and-white PDF pages before printing.",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
